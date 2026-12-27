@@ -1,0 +1,97 @@
+/* Depth for the room and the cards. Fonts, copy, colours and layout stay in index.html. */
+#room{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;opacity:0;transition:opacity .7s}
+.gl #room{opacity:1}
+#dots{transition:opacity .7s}
+.gl #dots{opacity:0}
+.gl .frost{display:none}
+
+/* Cards are gel cushions: frosted body, puffy lit rim, text floating at the front. squish.js bends --br and the scale. */
+main .win{--deep:8px;--br:30px;border-radius:var(--br);background:none;border-color:#0000;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform-style:preserve-3d}
+main .win::before{content:"";border-radius:var(--br);position:absolute;inset:0;background:#2a170814;-webkit-backdrop-filter:blur(14px) saturate(1.5) brightness(.8);backdrop-filter:blur(14px) saturate(1.5) brightness(.8)}
+main .win::after{border-radius:var(--br);transform:translateZ(var(--deep))}
+main .win .bar{padding:5px 20px;border-radius:var(--br) var(--br) 0 0;transform:translateZ(var(--deep))}
+main .win .body{transform-style:preserve-3d}
+/* text shares one plane so its left edge stays straight; only things you can press stand further out */
+main .body>*{transform:translateZ(26px)}
+main .body>.sheets,main .body>.go{transform:translateZ(31px)}
+main .body{padding:18px 26px 24px}
+.tag{border-radius:99px;padding:3px 14px}
+/* buttons are gel too: they flatten under the finger and spring back */
+main .go{border:0;border-radius:99px;padding:9px 24px;background:#c2561fd9;box-shadow:inset 1px 2px 1px #ffd9b0b3,inset 4px 6px 10px -4px #ffe3c280,inset -4px -6px 12px -3px #ff9a4ab3,2px 5px 0 -1px #6b2c0ce6,3px 9px 14px #0007;
+transition:transform .9s linear(0,.32 8%,.93 17%,1.22 25%,1.19 31%,.94 44%,.96 52%,1.02 64%,1),background .2s}
+main .go:hover,main .go:focus-visible{background:#d4642a}
+main .body>.go:hover,main .body>.go:focus-visible{transform:translateZ(36px) scale(1.07,1.05)}
+main .body>.go:active{transform:translateZ(20px) scale(1.18,.72);transition-duration:.12s}
+.g{position:absolute;pointer-events:none}
+.g.rim{inset:0;transform:translateZ(var(--deep));border-radius:var(--br);border:1px solid #ffffff5c;
+box-shadow:inset 1px 2px 1px #ffffff80,inset 7px 10px 18px -8px #ffffff66,inset -8px -12px 26px -6px #ff9d4a73,inset -2px -3px 3px #ffc98a80,3px 7px 0 -2px #7a401bcc,4px 9px 5px -2px #1a0a0299}
+.g.cast{inset:6px;border-radius:40px;transform:translate3d(calc(34px + var(--lx,0)*-16px),calc(42px + var(--ly,0)*-12px),-60px);background:#0a04018c;filter:blur(22px)}
+/* one patch of blind light, fixed in the room, that cards pass through as you scroll */
+.g.sun{inset:1px;border-radius:var(--br);transform:translateZ(2px);background:repeating-linear-gradient(173deg,#0000 0 10px,#ffcf8a24 13px 19px,#0000 22px 24px) var(--sx,0) var(--sy,0)/100vw 100vh;
+-webkit-mask:radial-gradient(34% 30% at 66% 34%,#000 30%,#0000) var(--sx,0) var(--sy,0)/100vw 100vh;mask:radial-gradient(34% 30% at 66% 34%,#000 30%,#0000) var(--sx,0) var(--sy,0)/100vw 100vh}
+
+/* The reveal fades the parts, not the card: opacity on the card itself would flatten it and break the blur. */
+main .rise{opacity:1;will-change:transform}
+main .rise>*,main .rise::before{transition:opacity 1.2s ease;transition-delay:inherit}
+main .rise:not(.on)>*,main .rise:not(.on)::before{opacity:0}
+main section:first-child .win{animation-name:in3}
+main section:first-child .win>*,main section:first-child .win::before{animation:show 1.1s .2s ease both}
+@keyframes in3{from{transform:translateY(60px) scale(.94)}}
+@keyframes show{from{opacity:0}}
+@media(max-width:760px){.g.cast{transform:translate3d(16px,28px,-40px)}}
+@media(prefers-reduced-motion:reduce){main .rise>*,main .rise::before,main section:first-child .win>*,main section:first-child .win::before{animation:none;transition:none}}
+
+/* perspective only reaches direct children, so cards inside a row need their own */
+main .pair{perspective:1200px}
+
+/* Toys: one inflated pixel object per project, each a link to it */
+.toy{position:absolute;z-index:3;width:var(--w);padding:0;border:0;background:none;color:#fff;touch-action:pan-y;cursor:grab;outline:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;text-decoration:none}
+.toy:active{cursor:grabbing}
+.toy img{display:block;width:100%;height:auto;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(7px 12px 9px #0a040199);will-change:transform}
+.toy em{position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-6px);white-space:nowrap;font-style:normal;font-size:14px;font-weight:500;line-height:1;padding:7px 12px;border-radius:99px;background:#1a0f07d9;opacity:0;transition:opacity .2s,transform .4s cubic-bezier(.2,1.8,.4,1);pointer-events:none}
+.toy:hover em,.toy:focus-visible em{opacity:1;transform:translate(-50%,0)}
+.toy:focus-visible img{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
+.win>.toy{right:26px;bottom:calc(100% - 7px);transform:translateZ(12px)}
+.win>.toy em{top:auto;bottom:calc(100% + 8px)}
+section>.toy{left:var(--x);top:var(--y)}
+main section>.win,main section>.pair,#down{z-index:1}
+section>.toy{z-index:2}
+#veil .win{border-radius:28px}#veil .bar{border-radius:27px 27px 0 0;padding:8px 14px}#veil .win::after{border-radius:28px}
+@media(min-width:901px){section:has(.pair){padding-top:130px}section .pair+.win.strip{margin-top:64px}}
+@media(max-width:900px){section>.toy{left:var(--mx);top:var(--my);width:var(--mw)}section>.toy:not([style*="--mx"]){display:none}.win>.toy{width:calc(var(--w)*.78)}.pair{gap:120px}section:has(.pair){padding-top:130px;gap:120px}}
+@media(max-width:480px){main .body{padding:16px 18px 22px}.tag{padding:3px 10px;font-size:16px}}
+
+/* First page: room above the card for the envelope */
+main section:first-child .win{width:min(484px,100%)}
+@media(min-width:901px){main section:first-child{padding-top:112px}}
+@media(max-width:900px){main section:first-child{padding-top:104px}main section:first-child .win>.toy{right:auto;left:22px;bottom:calc(100% - 2px)}}
+/* First page parents and the projects inside them */
+.pods{display:contents}
+.pods .toy{left:var(--x);top:var(--y);margin-left:calc(var(--w)/-2);z-index:2}
+.pods .kid{z-index:3;visibility:hidden;pointer-events:none;transition:visibility 0s .45s}
+.pods .kid.out{visibility:visible;pointer-events:auto;transition-delay:0s}
+.pods .kid em{width:max-content;max-width:124px;white-space:normal;text-align:center;line-height:1.15;font-size:13px;border-radius:14px;padding:6px 11px}
+.pods .kid.out em{opacity:1;transform:translate(-50%,0);transition-delay:.35s}
+.pods .pod em{top:auto;bottom:calc(100% + 6px)}
+.pods .pod.out em{opacity:1;transform:translate(-50%,0)}
+#down{transition:opacity .25s}
+@media(min-width:901px) and (max-width:1200px){.pods .toy{--w2:calc(var(--w)*.72);width:var(--w2);margin-left:calc(var(--w2)/-2)}.pods .kid em{font-size:12px;padding:5px 9px}section>.toy{width:calc(var(--w)*.72)}}
+@media(max-width:900px){
+main section:first-child{gap:24px;padding-bottom:20px}
+.pods{pointer-events:none;display:block;position:relative;width:min(420px,100%);height:212px;z-index:2}
+.pods .toy{left:var(--mx)}
+.pods .pod{pointer-events:auto}
+.pods .pod{top:26px;width:68px;margin-left:-34px}
+.pods .kid{top:116px;width:56px;margin-left:-28px}
+.pods .kid em{font-size:12px;top:calc(100% + 4px);max-width:104px;padding:4px 9px}
+.pods .pod em{font-size:12px;padding:5px 9px;bottom:calc(100% + 3px)}
+.pods .pod:first-child em{left:0;transform:none}.pods .pod:nth-last-child(2) em{left:auto;right:0;transform:none}
+.pods+#down{margin-top:-130px}.burst #down{opacity:0;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.pods .kid,.pods em{transition:none}}
+/* Kadam leads the Product section */
+.win.strip.lead{margin-left:0;margin-right:min(120px,calc((100% - 860px)))}
+.lead .go{margin-top:18px}
+.stairs i:not(.on){background:none}
+@media(min-width:901px){section .win.strip+.pair{margin-top:64px}}
+@media(max-width:900px){.win.strip.lead{margin-right:0}}
+main .win.strip.solo{margin-left:0}
