@@ -18,6 +18,10 @@ body{background:#f7b0cb;color:#2a1510;font:400 20px/1.55 HG,system-ui,sans-serif
 button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}ul{list-style:none;padding:0}
 ::selection{background:#d8402c;color:#fff6e6}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:8px}
+/* no blue flash on tap: every control answers with its own squish instead. The email address stays selectable. */
+html{-webkit-tap-highlight-color:transparent}
+button,[role=button],.btn,.star,.pick,.next{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button img,a img{-webkit-touch-callout:none;-webkit-user-drag:none}
 #bg{position:fixed;left:0;top:0;width:100%;height:auto;min-height:115vh;object-fit:cover}
 #room{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;opacity:0}.gl #room{opacity:1}
 
@@ -110,7 +114,7 @@ a.btn{display:inline-block;text-decoration:none}.btn.quiet{background:none;color
 .sq::after{content:"";position:absolute;z-index:-1;left:12%;right:4%;bottom:-3%;height:14%;border-radius:50%;background:#1a0805;opacity:.3;filter:blur(26px)}
 .sq img{display:block;width:100%;height:auto;pointer-events:none}
 .sq canvas{position:absolute;left:-12%;top:-12%;width:124%;height:124%;pointer-events:none;display:none}
-.sq.live img{visibility:hidden}.sq.live canvas{display:block}
+.sq.bent img{visibility:hidden}.sq.bent canvas{display:block}
 
 /* first screen */
 .home{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-rows:auto minmax(0,1fr);column-gap:clamp(24px,4vw,72px);height:max(100vh,640px);height:max(100svh,640px);padding-top:clamp(66px,9vh,104px);padding-bottom:0}
@@ -248,3 +252,4 @@ body{font-size:18px;line-height:1.5}
 @media(max-width:900px){.name{position:static}.sq::after{filter:blur(6px)}.star .sq::before{filter:blur(12px)}.field{--bl:clamp(120px,34vw,240px)}.chapter{padding-bottom:calc(var(--bl)*.8)}
 /* on phones the page runs a little past the screen, so the blue rises below the alien instead of over it */
 .home{height:calc(max(100svh,660px) + 64px)}.star:nth-child(2){bottom:calc(var(--bl)*.56)}}
+.x:active{transform:scale(1.18,.78);transition-duration:.08s}

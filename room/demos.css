@@ -41,7 +41,8 @@
 .head .outro{margin-top:26px;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .6s cubic-bezier(.2,1.5,.4,1)}
 .path.done .head .outro{visibility:visible;opacity:1;transform:none}
 
-.cam{position:absolute;inset:0;cursor:none;touch-action:none;background:#2a180c}.path.done .cam{cursor:auto}
+/* swiping up or down always scrolls the page, even mid-search; starting a drag sideways, or tapping, flies the drone */
+.cam{position:absolute;inset:0;cursor:none;touch-action:pan-y;background:#2a180c}.path.done .cam{cursor:auto;touch-action:auto}
 .cam canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:absolute;z-index:2;left:0;right:0;top:0;padding:calc(22px + env(safe-area-inset-top,0px)) 74px 70px;text-align:center;color:#fff6e6;background:linear-gradient(#160a04d9,#160a0499 55%,#160a0400);pointer-events:none}
 .top .goal{font-size:clamp(28px,3vw,44px)}.top .now{margin-top:.35em;font-size:clamp(17px,1.4vw,21px)}

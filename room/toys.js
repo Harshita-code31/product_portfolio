@@ -18,7 +18,7 @@ if(ready){gl.useProgram(pr);U={};['size','poke','a','m'].forEach(n=>U[n]=gl.getU
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(q),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);const l=gl.getAttribLocation(pr,'u');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true)}}
 const load=o=>{if(o.tex||!ready||!o.img.complete||!o.img.naturalWidth)return;o.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,o.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,o.img);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));o.cv=document.createElement('canvas');o.cv.setAttribute('aria-hidden','true');o.el.append(o.cv)};
-const paint=o=>{const bent=Math.abs(o.a)>.012&&o.tex&&!gl.isContextLost();o.el.classList.toggle('live',!!bent);
+const paint=o=>{const bent=Math.abs(o.a)>.012&&o.tex&&!gl.isContextLost();o.el.classList.toggle('bent',!!bent);
 if(bent&&o.el.offsetWidth){const r=Math.min(1.5,devicePixelRatio||1),w=o.el.offsetWidth,h=o.el.offsetHeight,W=Math.round(w*(1+2*M)*r),H=Math.round(h*(1+2*M)*r);
 if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}if(o.cv.width!==W||o.cv.height!==H){o.cv.width=W;o.cv.height=H}
 gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,o.tex);gl.uniform2f(U.size,w,h);gl.uniform2f(U.poke,o.px,o.py);gl.uniform1f(U.a,o.a);gl.uniform1f(U.m,M);gl.drawArrays(gl.TRIANGLES,0,N*N*6);

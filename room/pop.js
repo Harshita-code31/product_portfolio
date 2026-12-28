@@ -32,3 +32,5 @@ addEventListener('scroll',()=>{if(cur&&Math.abs(scrollY-(cur.sy??=scrollY))>24)h
 // fetch the pictures shortly before they are needed
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.dataset.pop.split(' ').forEach(n=>new Image().src=src(n))}));words.forEach(w=>io.observe(w));
 })();
+// iPhones only show :active press styles when the page listens for touches
+document.addEventListener('touchstart',()=>{},{passive:true});
