@@ -45,11 +45,12 @@ function paint(t){if(gl.isContextLost())return;const c=t.out;if(cv.width!==c.wid
 gl.viewport(0,0,c.width,c.height);gl.useProgram(pr);gl.uniform1i(U.word,1);gl.uniform3fv(U.tint,t.rgb);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,t.tex);
 gl.uniform2f(U.res,t.w,t.h);gl.uniform1f(U.dpr,t.r);gl.uniform1f(U.em,t.s);gl.uniform1f(U.grain,Math.max(.8,t.s*.0082));gl.uniform4f(U.poke,t.x,t.y,t.a,t.rip*Math.min(14,t.s*.1));gl.uniform1f(U.clock,t.clock);
 gl.drawArrays(gl.TRIANGLES,0,3);t.ctx.clearRect(0,0,c.width,c.height);t.ctx.drawImage(cv,0,0)}
-function build(t){const hex=getComputedStyle(t.el).getPropertyValue('--word').trim();t.rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);const w=t.el.clientWidth;if(!w||gl.isContextLost())return;const r=Math.min(2,devicePixelRatio||1),phone=innerWidth<=900,L=phone?t.el.dataset.t.toUpperCase().split(' '):[t.el.dataset.t.toUpperCase()];
-const m=document.createElement('canvas'),x=m.getContext('2d');x.font='100px DM,monospace';
-const s=Math.min(100*(w-56)/Math.max(...L.map(l=>x.measureText(l).width)),phone?innerHeight*.15:innerHeight*(t.el.closest('.chapter')?.2:.36)),h=Math.ceil(s*(L.length*1.02+.3));
+const FACE=s=>`800 ${s}px HG,system-ui,sans-serif`;
+function build(t){const hex=getComputedStyle(t.el).getPropertyValue('--word').trim();t.rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);const w=t.el.clientWidth;if(!w||gl.isContextLost())return;const r=Math.min(2,devicePixelRatio||1),phone=innerWidth<=900,L=phone?t.el.dataset.t.split(' '):[t.el.dataset.t];
+const m=document.createElement('canvas'),x=m.getContext('2d');x.font=FACE(100);x.letterSpacing='-1.5px';
+const s=Math.min(100*(w-56)/Math.max(...L.map(l=>x.measureText(l).width)),phone?innerHeight*.15:innerHeight*(t.el.closest('.chapter')?.2:.27)),h=Math.ceil(s*(L.length*1.02+.3));
 m.width=t.out.width=Math.round(w*r);m.height=t.out.height=Math.round(h*r);t.out.style.height=h+'px';Object.assign(t,{w,h,s,r});
-x.fillStyle='#000';x.fillRect(0,0,m.width,m.height);x.scale(r,r);x.font=s+'px DM,monospace';x.textAlign='left';x.textBaseline='middle';x.lineWidth=s*.025;x.fillStyle=x.strokeStyle='#fff';
+x.fillStyle='#000';x.fillRect(0,0,m.width,m.height);x.scale(r,r);x.font=FACE(s);x.letterSpacing=-.015*s+'px';x.textAlign='left';x.textBaseline='middle';x.lineWidth=s*.025;x.fillStyle=x.strokeStyle='#fff';
 L.forEach((l,i)=>{const y=h/2+(i-(L.length-1)/2)*s*1.02;const lx=26+x.measureText(l).actualBoundingBoxLeft;x.fillText(l,lx,y);x.strokeText(l,lx,y)});
 const src=load(2,m,true),W=m.width>>1,H=m.height>>1,fb=gl.createFramebuffer();if(t.tex)gl.deleteTexture(t.tex);t.tex=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,t.tex);
 fine?gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,W,H,0,gl.RG,gl.HALF_FLOAT,null):gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,W,H,0,gl.RG,gl.UNSIGNED_BYTE,null);
@@ -70,5 +71,5 @@ const off=()=>{t.to=0;wake()};['pointerup','pointercancel','pointerleave'].forEa
 let W0=0,H0=0,timer;const all=()=>{W0=innerWidth;H0=innerHeight;T.forEach(build)};
 // phones resize whenever the address bar slides away; only a real change of size needs new letters
 addEventListener('resize',()=>{if(innerWidth===W0&&(innerWidth<=900||innerHeight===H0))return;clearTimeout(timer);timer=setTimeout(all,120)});
-document.fonts.load('100px DM').then(all).catch(e=>console.warn('Plain titles:',e.message||e));
+document.fonts.load(FACE(100)).then(all).catch(e=>console.warn('Plain titles:',e.message||e));
 })();

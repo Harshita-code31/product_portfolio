@@ -32,9 +32,21 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}ul{list-style:n
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .frost{position:relative;z-index:1;width:calc(100% + 48px);margin-inline:-24px}
 main{overflow-x:clip}
-.frost::before{content:attr(data-t);font:400 clamp(44px,11.5vw,190px)/1 DM,ui-monospace,monospace;text-transform:uppercase;color:var(--word)}
+.frost::before{content:attr(data-t);font:400 clamp(44px,11.5vw,190px)/1 HG,system-ui,sans-serif;font-weight:800;letter-spacing:-.015em;color:var(--word);padding-left:26px;box-sizing:border-box}
 .frost.puffed::before{content:none}.frost canvas{display:block;width:100%;touch-action:pan-y}
 .lead{font-size:clamp(23px,2.35vw,36px);font-weight:500;line-height:1.22;letter-spacing:-.018em;text-wrap:balance}
+/* words that pop out the work behind them */
+.lead:has(.live){line-height:1.5}
+.live{padding:0 .24em .02em;margin:0 -.05em;border-radius:.36em;background:color-mix(in srgb,currentColor 13%,transparent);cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s;outline:0;-webkit-tap-highlight-color:transparent}
+.live.on,.live:focus-visible{background:color-mix(in srgb,currentColor 27%,transparent)}
+.pops{position:fixed;left:0;top:0;z-index:5;pointer-events:none}
+.pops span{position:absolute;left:0;top:0;will-change:transform}
+.pops :is(img,video){display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 3px #fff6e6,0 16px 26px -6px #2a0d2e8c;rotate:var(--r);transform-origin:50% 100%;animation:popin .62s var(--d) linear(0,.3 8%,.86 18%,1.13 27%,1.11 33%,.96 46%,.98 56%,1.01 70%,1) both}
+.pops .bare img{box-shadow:none;border-radius:0;filter:drop-shadow(0 14px 14px #2a0d2e80)}
+.pops.off :is(img,video){animation:popout .17s ease-in both}
+@keyframes popin{from{scale:.05;translate:0 40px}}
+@keyframes popout{to{scale:.05;translate:0 40px}}
+@media(prefers-reduced-motion:reduce){.pops :is(img,video),.pops.off :is(img,video){animation:none}.pops.off{display:none}}
 
 /* chapter: one screen. The name, one line, three facts, and the projects as squishies you press to open */
 .chapter{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:clamp(26px,4.5vh,56px);padding-bottom:calc(var(--eh) + clamp(10px,2.4vh,30px))}
@@ -145,7 +157,7 @@ a.btn{display:inline-block;text-decoration:none}.btn.quiet{background:none;color
 #veil .bar .x{pointer-events:auto;top:calc(48px + env(safe-area-inset-top,0px))}#veil #t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* music */
-#tune{position:fixed;right:clamp(14px,2vw,28px);top:calc(12px + env(safe-area-inset-top,0px));z-index:4;display:flex;align-items:flex-end;gap:12px;padding:8px;border:0;background:none;color:var(--now,#2a1510);font:400 14px/1 DM,ui-monospace,monospace;transition:color .3s,opacity .3s}
+#tune{position:fixed;right:clamp(14px,2vw,28px);top:calc(12px + env(safe-area-inset-top,0px));z-index:4;display:flex;align-items:flex-end;gap:12px;padding:8px;border:0;background:none;color:var(--now,#2a1510);font:600 15px/1 HG,system-ui,sans-serif;transition:color .3s,opacity .3s}
 #tune span{transition:opacity .4s}#tune.far:not(:hover):not(:focus-visible) span{opacity:0}
 #tune b{display:flex;align-items:flex-end;gap:3px;height:36px}
 #tune i{width:6px;height:calc(var(--h,var(--z))*6px);border-radius:2px;background:currentColor}
@@ -210,3 +222,29 @@ body{font-size:18px;line-height:1.5}
 #veil .win,#veil .win.mini,#veil .win.mid{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
 #veil .stickers.one{padding:20vh 0 0}#veil .stickers.one b{width:150px;height:150px}#veil .stickers.one i{font-size:38px}#veil .stickers.one svg{width:54px;height:54px}#veil .stickers.one em{font-size:21px;margin-top:10px}
 /* the last colour hangs down into the room */
+
+/* ---- light, bleed and contact ----
+   Every colour is a sunlit wall and floor. Its top edge soaks into the section before it, and what stands on it
+   throws a shadow in its own shape and tints the floor with its own colour. */
+.home{--lit:url(light/home.webp)}.ka{--lit:url(light/ka.webp)}.gold{--lit:url(light/gold.webp)}.plum{--lit:url(light/plum.webp)}.leaf{--lit:url(light/leaf.webp)}.tang{--lit:url(light/tang.webp)}.red{--lit:url(light/red.webp)}.night{--lit:url(light/night.webp)}.sun{--lit:url(light/sun.webp)}.pink{--lit:url(light/pink.webp)}.end{--lit:url(light/home.webp)}
+.edge{display:none}
+[data-pic=ka]{--pic:url(big/ka-s.webp);--gl:#4a6bff}[data-pic=trophy]{--pic:url(big/trophy-s.webp);--gl:#ffc23a}[data-pic=key]{--pic:url(big/key-s.webp);--gl:#ffb45a}[data-pic=alien]{--pic:url(big/alien-s.webp);--gl:#a6e05a}[data-pic=play]{--pic:url(big/play-s.webp);--gl:#ff6a4a}[data-pic=heart]{--pic:url(big/heart-s.webp);--gl:#ff4a3a}[data-pic=drone]{--pic:url(big/drone-s.webp);--gl:#ff9a4a}[data-pic=hat]{--pic:url(big/hat-s.webp);--gl:#ffd84a}[data-pic=star]{--pic:url(big/star-s.webp);--gl:#ffc23a}
+.field{--bl:clamp(150px,17vw,290px);isolation:isolate;background:none}
+.field::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;bottom:0;background:var(--f) var(--lit) 50% 100%/cover no-repeat;pointer-events:none}
+.field:not(.home)::before{top:calc(var(--bl)*-1);--m:url(light/bleed-1.webp);-webkit-mask:var(--m) 0 0/100% var(--bl) no-repeat,linear-gradient(#000,#000) 0 calc(var(--bl) - 1px)/100% 100% no-repeat;mask:var(--m) 0 0/100% var(--bl) no-repeat,linear-gradient(#000,#000) 0 calc(var(--bl) - 1px)/100% 100% no-repeat}
+.leaf::before,.pink::before{--m:url(light/bleed-2.webp)!important}
+.chapter{padding-bottom:calc(var(--bl)*.62)}.end{box-shadow:none}
+#veil{background:var(--f) var(--lit) 50% 100%/cover no-repeat}
+/* one soft patch of shade where a toy meets the floor, with a little of its own colour thrown back up */
+.sq::after{left:var(--in,2%);right:var(--in,2%);bottom:-7%;height:17%;background:radial-gradient(50% 42% at 50% 46%,#12040a94,#12040a38 58%,#12040a00),radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--gl) 55%,transparent),transparent);opacity:.6;filter:blur(8px)}
+[data-pic=heart]{--in:26%}[data-pic=trophy]{--in:18%}
+/* the letters carry their own soft shadow; let it fade out before the picture ends */
+.frost canvas{--e:linear-gradient(90deg,#0000,#000 22px,#000 calc(100% - 22px),#0000),linear-gradient(#0000,#000 8px,#000 calc(100% - 30px),#0000);-webkit-mask:var(--e);-webkit-mask-composite:source-in;mask:var(--e);mask-composite:intersect}
+.name{position:relative;z-index:1}
+.star:nth-child(2){bottom:calc(var(--eh)*.62)}@media(min-width:901px){.star:nth-child(2){left:36cqw}}
+/* the three on the first page hang in front of the wall, so their shadow falls behind them */
+.star .sq{filter:none}.star .sq::before{content:"";position:absolute;z-index:-1;inset:0;background:#12040a;-webkit-mask:var(--pic) 50% 50%/100% 100% no-repeat;mask:var(--pic) 50% 50%/100% 100% no-repeat;pointer-events:none;transform:translate(4%,7%);opacity:.15;filter:blur(18px)}
+.star .sq::after{display:block;left:-16%;right:-22%;bottom:-20%;height:130%;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--gl) 48%,transparent),transparent);opacity:.6;filter:blur(24px)}
+@media(max-width:900px){.name{position:static}.sq::after{filter:blur(6px)}.star .sq::before{filter:blur(12px)}.field{--bl:clamp(120px,34vw,240px)}.chapter{padding-bottom:calc(var(--bl)*.8)}
+/* on phones the page runs a little past the screen, so the blue rises below the alien instead of over it */
+.home{height:calc(max(100svh,660px) + 64px)}.star:nth-child(2){bottom:calc(var(--bl)*.56)}}
