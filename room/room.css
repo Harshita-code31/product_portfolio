@@ -207,3 +207,5 @@ main section.home{padding-top:76px;gap:24px;padding-bottom:16px}
 /* narrow cards have no room beside the button, so the skills sit just above it */
 .trio .foot{flex-direction:column-reverse;align-items:flex-start}
 @media(max-width:900px){.foot{flex-direction:column-reverse;align-items:flex-start;gap:16px}}
+/* phones scroll in big flicks: cards appear at once, keep their own height, and points stay clear of the title */
+@media(max-width:900px){.proof{top:38%}main .rise>*,main .rise::before{transition-duration:.3s}main .rise{transition-duration:.5s}main .pair{grid-auto-rows:auto;align-items:start}}

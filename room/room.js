@@ -120,7 +120,7 @@ const beam=window.roomHunt={x:0,y:0,r:0,a:0,px:0,py:0,s:1,seen:0,ok:false};let w
 function draw(t){if(!ready)return;requestAnimationFrame(draw);if(beam.a||was)dirty=true;was=beam.a;
 if(todo.length){const [c,i]=todo.shift();if(words[i])gl.deleteTexture(words[i]);words[i]=puff(c);dirty=true} // one per frame, so loading never stalls
 const dt=Math.min(.034,(t-lt)/1000||.016),sv=clamp((scrollY-ls)/dt,-3000,3000);lt=t;ls=scrollY;
-push.to=down?120:mx||my?26:0;jig.to=sv*.011;str.to=clamp(Math.abs(sv)*.00005,0,.13);[push,jig,str].forEach(s=>step(s,dt));rip*=Math.exp(-dt*3.2);clock+=dt;if(rip<.01)rip=0;
+push.to=down?120:mx||my?26:0;const soft=innerWidth<=900?.25:1;jig.to=sv*.011*soft;str.to=clamp(Math.abs(sv)*.00005,0,.13)*soft;[push,jig,str].forEach(s=>step(s,dt));rip*=Math.exp(-dt*3.2);clock+=dt;if(rip<.01)rip=0;
 x+=(mx-x)*.06;y+=(my-y)*.06;
 const w=cv.clientWidth,h=cv.clientHeight,max=root.scrollHeight-innerHeight,p=max>0?clamp(scrollY/max,0,1):0;
 const key=[x.toFixed(3),y.toFixed(3),scrollY.toFixed(1),w,h,hot?[fx,fy,push.a.toFixed(1),jig.a.toFixed(1),str.a.toFixed(3),rip.toFixed(3)]:0].join();if(key===last&&!dirty)return;last=key;dirty=false;hot=false;
@@ -129,7 +129,7 @@ gl.viewport(0,0,cw,ch);
 const bh=img.offsetHeight,s=Math.max(w/1080,bh/1350),W=1080*s,H=1350*s;
 gl.uniform2f(U.res,w,h);gl.uniform2f(U.size,W,H);gl.uniform1f(U.dpr,r);gl.uniform1f(U.top,(H-bh)/2+p*(bh-innerHeight));
 gl.uniform2f(U.cam,x*.026,y*.012+(p-.5)*.05);
-let on=0;titles.forEach((el,i)=>{const b=el.parentElement.getBoundingClientRect(),d=(b.top+b.height/2-innerHeight/2)/innerHeight,o=clamp((.85-Math.abs(d))*2,0,1);
+let on=0;titles.forEach((el,i)=>{const b=el.parentElement.getBoundingClientRect(),d=(b.top+b.height/2-innerHeight/2)/innerHeight,o=clamp(innerWidth<=900?(.6-Math.abs(d))*5:(.85-Math.abs(d))*2,0,1);
 if(o>0&&words[i]){on=o;hot=true;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,words[i]);gl.uniform1f(U.titleZ,.2+.74*ease((.62-d)/.5));gl.uniform1f(U.titleScale,1-d*.14);gl.uniform1f(U.grain,words[i]._e)}});
 gl.uniform1f(U.titleOn,on*(1-beam.a));gl.uniform4f(U.hunt,beam.x,beam.y,beam.r,beam.a);gl.uniform4f(U.him,beam.px,beam.py,beam.s,(t/1000)%628);gl.uniform1f(U.seen,beam.seen);gl.uniform4f(U.poke,fx,fy,push.a*Math.min(1,w/1100),rip*16*Math.min(1,w/900));gl.uniform3f(U.wob,jig.a,str.a,clock);gl.drawArrays(gl.TRIANGLES,0,3);
 // time the GPU once, on the first title seen (the costliest view); frame rate is no guide, browsers cap it to save power
