@@ -9,7 +9,6 @@
 
 /* picking a topic or a game */
 .goals{position:absolute;left:50%;top:50%;width:min(1180px,100% - 36px);transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,48px)}
-.goals.two{width:min(860px,100% - 36px);grid-template-columns:1fr 1fr}
 .goals p{grid-column:1/-1;margin-bottom:clamp(26px,5vh,58px);text-align:center;font-size:clamp(34px,4.6vw,68px);font-weight:650;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
 .goals button{display:grid;grid-template-rows:min(30vh,270px) auto;justify-items:center;align-items:end;gap:24px;padding:0 6px;border:0;background:none;color:inherit;font-size:clamp(20px,1.7vw,25px);font-weight:600;line-height:1.22;letter-spacing:-.012em;text-wrap:balance;animation:burst .7s calc(var(--i)*.09s + .3s) cubic-bezier(.2,1.6,.4,1) backwards}
 .goals img{display:block;height:min(30vh,270px);max-width:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(10px 18px 14px #0a0a3055);transition:transform .7s linear(0,.32 8%,.93 17%,1.22 25%,1.19 31%,.94 44%,.96 52%,1.02 64%,1);pointer-events:none}
@@ -41,20 +40,11 @@
 .outro .btn{text-decoration:none;white-space:nowrap}
 .head .outro{margin-top:26px;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .6s cubic-bezier(.2,1.5,.4,1)}
 .path.done .head .outro{visibility:visible;opacity:1;transform:none}
-.cush{--eh:clamp(44px,7vw,96px);position:absolute;z-index:3;left:0;right:0;bottom:-40px;display:grid;justify-items:center;padding:14px 22px calc(70px + env(safe-area-inset-bottom,0px));text-align:center;background:var(--f);color:var(--ink);visibility:hidden;transform:translateY(calc(100% + 60vh));transition:transform .95s cubic-bezier(.2,1.25,.35,1),visibility 0s .9s}
-.cush .outro div{justify-content:center}.cush .outro p{max-width:34em;margin-inline:auto;font-weight:500}
-.done .cush{visibility:visible;transform:none;transition-delay:0s}
-.cush .her{left:auto;top:auto;right:max(5vw,8px);bottom:100%;clip-path:inset(-30px -30px 0);height:min(34vh,290px);aspect-ratio:.88}.done .cush .her{animation:wave .5s steps(1) infinite}
 
-/* lens games: the room fills the screen, like a camera does */
 .cam{position:absolute;inset:0;cursor:none;touch-action:none;background:#2a180c}.path.done .cam{cursor:auto}
 .cam canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:absolute;z-index:2;left:0;right:0;top:0;padding:calc(22px + env(safe-area-inset-top,0px)) 74px 70px;text-align:center;color:#fff6e6;background:linear-gradient(#160a04d9,#160a0499 55%,#160a0400);pointer-events:none}
 .top .goal{font-size:clamp(28px,3vw,44px)}.top .now{margin-top:.35em;font-size:clamp(17px,1.4vw,21px)}
-.balls{display:flex;justify-content:center;align-items:center;gap:14px;height:86px;margin-top:8px}
-.balls i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff6e6b3;transition:width .5s cubic-bezier(.2,2,.4,1),height .5s cubic-bezier(.2,2,.4,1)}
-.balls i.on{background:var(--c);box-shadow:inset 5px 7px 10px #ffffff80,inset -5px -8px 13px #0006,0 0 0 4px #fff6e6,0 8px 14px #0008}
-.balls i.now{margin:0;width:70px;height:70px}
 
 /* rescue drone: the drone stands in for the cursor while you search */
 .hunt{cursor:none;color:#fdf1e0}.hunt.done{cursor:auto}.hunt.bye{opacity:0;transition:opacity .4s}
@@ -64,12 +54,10 @@
 .hunt .fly{position:absolute;left:0;top:0;width:210px;pointer-events:none;will-change:transform;filter:drop-shadow(0 22px 16px #0008)}
 
 @media(max-width:900px){
-.goals{gap:8px}.goals button,.goals.two button{grid-template-rows:124px auto;gap:14px;padding:0 2px;font-size:16px}.goals img{height:124px}.goals.two button{grid-template-rows:150px auto;font-size:20px}.goals.two img{height:150px}
+.goals{gap:8px}.goals button{grid-template-rows:124px auto;gap:14px;padding:0 2px;font-size:16px}.goals img{height:124px}
 .head{top:calc(22px + env(safe-area-inset-top,0px));width:auto;right:22px;transform:none}.head .goal{font-size:29px;padding-right:60px}.head .now{margin-top:.4em;font-size:17.5px}
 .head .outro{margin-top:12px}.outro p{font-size:16.5px}.outro div{margin-top:13px;gap:9px}.outro .btn{font-size:16px;padding:12px 19px 13px}
 .path li{gap:10px;padding:0 14px;font-size:17px;border-radius:20px 0 0 20px;box-shadow:inset 0 0 0 2px #ffffff3d}
-.balls{height:64px}.balls i.now{width:54px;height:54px}.hunt .fly{width:130px}
-.cush .her{height:min(25vh,190px)}
 }
 /* Kadam's demo when it plays on its own page */
 .path.in{position:absolute;z-index:0;background:none;touch-action:auto;border-radius:0 0 34px 0}
@@ -79,10 +67,8 @@
 .in li:last-child{border-top-right-radius:24px}.in .goals{width:calc(100% - 20px);gap:14px}.in .goals p{font-size:clamp(28px,3vw,44px)}.in .goals button{grid-template-rows:min(200px,34vw) auto;font-size:clamp(16px,1.35vw,20px)}.in .goals img{height:min(200px,34vw)}
 @media(max-width:900px){.in .goals button{grid-template-rows:112px auto}.in .goals img{height:112px}}
 /* the drone and the lens games look through a camera, so their box is a picture */
-.path.in.night,.path.in.leaf{border-radius:34px}.in .cam{outline-offset:-5px}.in.done.leaf .cam{clip-path:inset(0 2px 2px)}
+.path.in.night{border-radius:34px}.in .cam{outline-offset:-5px}
 .in .top{padding:22px 24px 54px}.in .top .goal{font-size:clamp(24px,2.2vw,32px)}.in .top .now{margin-top:.25em}
 .in .say{margin:0 auto;max-width:24em;font-size:clamp(20px,1.9vw,27px);font-weight:650;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
-.in .balls{height:62px}.in .balls i.now{width:52px;height:52px}
 .in .again{position:absolute;z-index:3;left:50%;bottom:24px;translate:-50% 0;visibility:hidden;opacity:0;scale:.6;transition:opacity .3s 1s,scale .6s 1s cubic-bezier(.2,1.9,.4,1),visibility 0s 1s}.in.done .again{visibility:visible;opacity:1;scale:1}.in:not(.done) .again{transition:none}
-.in .cush{--eh:40px;transform:translateY(130%);padding:8px 18px 62px}.in.done .cush{transform:none}.in .cush .her{height:170px;right:5%}.in .cush .outro{margin-top:0}
 @media(prefers-reduced-motion:reduce){.path *,.goals *{animation:none!important;transition:none!important}}

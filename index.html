@@ -184,7 +184,7 @@ const screens=[...old.querySelectorAll('.pile figure')],strip=make('div','strip'
 for(const f of screens){const g=make('figure','shot'),k=make('figcaption','');k.textContent=f.dataset.c;g.append(...f.querySelector('.face').childNodes,k);strip.append(g)}
 if(screens.length>1){strip.tabIndex=0;strip.setAttribute('role','group');strip.setAttribute('aria-label','Screens')}
 const links=[...old.querySelectorAll('.stickers a')],lens=links.filter(a=>a.querySelector('img')),plain=links.filter(a=>!lens.includes(a)&&a.textContent.trim()!=='How it works').map(a=>{const l=make('a',a.textContent.trim()==='Install Kadam'?'btn':'btn quiet');l.href=a.href;l.target='_blank';l.rel='noopener';l.textContent=a.querySelector('em').textContent;return l});
-const items=[...old.querySelectorAll('.desk .item')].reverse();if(/^(kadam|effects|uav)$/.test(id))wall.append(make('div','stagebox'));wall.append(...items);
+const items=[...old.querySelectorAll('.desk .item')].reverse();if(/^(kadam|uav)$/.test(id))wall.append(make('div','stagebox'));wall.append(...items);
 if(plain.length){let row=id==='matiks'?items[0].appendChild(make('div','acts')):text.querySelector('.acts')||text.appendChild(make('div','acts'));row.append(...plain)}
 if(screens.length)wall.append(strip);
 if(lens.length){const r=make('div','lenses');r.append(...lens);wall.append(r)}
@@ -196,7 +196,7 @@ window.softToy?.(c.querySelector('.sq'));const go=()=>{if(!show.isConnected)retu
 function frame(){const a=src.getBoundingClientRect(),b=box.getBoundingClientRect();return{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:.3}}
 function route(){const id=location.hash.slice(1),p=P[id];
 if(p){$('#t').textContent=$('#p-'+id+' .name').textContent;box.className='win '+(p[3]||'');$('#c').innerHTML=p[2]||(p[4]||'')+p[1].map(([h,s,y])=>`<h2>${h}</h2><div class="slot" style="min-height:${y};display:grid;place-items:center">${s}</div>`).join('');dress(id);
-src=src||$('#p-'+id);if(shutting){shutting.cancel();shutting=null}veil.className=HUE[id];veil.hidden=false;document.documentElement.style.background=getComputedStyle(veil).backgroundColor;const side=$('#c .side');side.style.top=Math.min(48,innerHeight-side.offsetHeight-20)+'px';sync();if(!still&&innerWidth<=900&&src.matches('.star'))setTimeout(()=>{const b=$('.stagebox');if(b&&!veil.hidden)veil.scrollTo({top:b.getBoundingClientRect().top+veil.scrollTop-84,behavior:'smooth'})},950);lenis&&lenis.stop();veil.scrollTop=0;veil.style.opacity=1;document.body.style.overflow='hidden';
+src=src||$('#p-'+id);if(shutting){shutting.cancel();shutting=null}veil.className=HUE[id];veil.hidden=false;document.documentElement.style.background=getComputedStyle(veil).backgroundColor;const side=$('#c .side');side.style.top=Math.min(48,innerHeight-side.offsetHeight-20)+'px';sync();if(!still&&innerWidth<=900&&src.matches('.star'))setTimeout(()=>{const b=$('.stagebox,.strip');if(b&&!veil.hidden)veil.scrollTo({top:b.getBoundingClientRect().top+veil.scrollTop-84,behavior:'smooth'})},950);lenis&&lenis.stop();veil.scrollTop=0;veil.style.opacity=1;document.body.style.overflow='hidden';
 if(!still)veil.animate([{clipPath:'circle(0px at var(--cx,50%) var(--cy,50%))'},{clipPath:'circle(150vmax at var(--cx,50%) var(--cy,50%))'}],{duration:800,easing:'cubic-bezier(.5,0,.15,1)'});$('.x').focus({preventScroll:true})}
 else if(!veil.hidden&&!shutting){const done=()=>{veil.hidden=true;document.documentElement.style.background='';sync();lenis&&lenis.start();document.body.style.overflow='';src&&src.focus({preventScroll:true});src=null;pushed=false};
 if(still)done();else(shutting=veil.animate([{clipPath:'circle(150vmax at var(--cx,50%) var(--cy,50%))'},{clipPath:'circle(0px at var(--cx,50%) var(--cy,50%))'}],{duration:480,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'})).onfinish=e=>{shutting=null;done();e.target.cancel()}}}
@@ -257,7 +257,6 @@ document.addEventListener('visibilitychange',()=>{if(on)document.hidden?stop():s
 <script src="room/toys.js"></script>
 <script src="room/stage.js"></script>
 <script src="room/kadam.js"></script>
-<script src="room/lens.js"></script>
 <script src="room/hunt.js"></script>
 <script src="room/pile.js"></script>
 <script src="room/motion.js"></script>

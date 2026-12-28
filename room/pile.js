@@ -32,7 +32,7 @@ const st={isStatic:true,friction:.9};
 Composite.add(eng.world,[Bodies.rectangle(W/2,H+52,W+400,120,st),Bodies.rectangle(-60,H/2-1500,120,H+4000,st),Bodies.rectangle(W+60,H/2-1500,120,H+4000,st)]);
 toys.forEach((o,i)=>{const w=(phone?o.pw:o.w0)*k,h=w*o.img.naturalHeight/o.img.naturalWidth,v=o.hull.map(p=>({x:p.x*w,y:p.y*h}));o.w=w;o.c=Vertices.centre(v);o.el.style.width=w+'px';
 o.body=Bodies.fromVertices(0,0,[v],{restitution:.22,friction:.55,frictionStatic:.8,density:.0012,sleepThreshold:40});o.body.toy=o;
-Body.setPosition(o.body,{x:Math.max(w/2,Math.min(W-w/2,o.at*W)),y:-140-i*(phone?70:100)});Body.setAngle(o.body,(i%2?1:-1)*(.12+i*.05));Composite.add(eng.world,o.body)});
+Body.setPosition(o.body,{x:Math.max(w/2,Math.min(W-w/2,o.at*W)),y:-140-i*(phone?52:64)});Body.setAngle(o.body,(i%2?1:-1)*(.12+i*.05));Composite.add(eng.world,o.body)});
 Events.on(eng,'collisionStart',e=>{for(const p of e.pairs)for(const b of[p.bodyA,p.bodyB])if(b.toy){const s=Math.min(1,(b.speed||0)/16);b.toy.vq-=s*2.6}})};
 const push=()=>{if(!grab)return;const b=grab.o.body,p={x:grab.x-b.position.x,y:grab.y-b.position.y};Sleeping.set(b,false);const c=Math.cos(b.angle),s=Math.sin(b.angle),ax=grab.lx*c-grab.ly*s,ay=grab.lx*s+grab.ly*c,vx=(p.x-ax)*.24,vy=(p.y-ay)*.24;Body.setVelocity(b,{x:Math.max(-34,Math.min(34,vx)),y:Math.max(-34,Math.min(34,vy))});Body.setAngularVelocity(b,b.angularVelocity*.9);for(const o of toys)if(o.body.isSleeping&&Math.hypot(o.body.position.x-b.position.x,o.body.position.y-b.position.y)<o.w+grab.o.w)Sleeping.set(o.body,false)};
 const tick=()=>{push();Engine.update(eng,1000/60)};
@@ -40,18 +40,19 @@ const live=t=>{const dt=Math.min(50,t-lt);lt=t;acc+=dt;while(acc>=1000/60){tick(
 let busy=!!grab;for(const o of toys){const d=Math.min(.034,dt/1000);for(let n=0;n<2;n++){o.vq+=(((grab?.o===o&&moved<8?-.16:0)-o.q)*300-o.vq*10)*d/2;o.q=Math.max(-.3,Math.min(.3,o.q+o.vq*d/2))}if(!o.body.isSleeping||Math.abs(o.q)>.002||Math.abs(o.vq)>.02)busy=true;
 if(o.body.position.y>H+400||o.body.position.x<-80||o.body.position.x>W+80){Body.setPosition(o.body,{x:W/2,y:-200});Body.setVelocity(o.body,{x:0,y:0})}draw(o)}place();
 run=busy&&seen;if(run)requestAnimationFrame(live)};
-const wake=()=>{if(!run&&eng&&seen&&!still){run=true;lt=performance.now();acc=0;requestAnimationFrame(live)}};
+const wake=()=>{if(!run&&eng&&fell&&seen&&!still){run=true;lt=performance.now();acc=0;requestAnimationFrame(live)}};
 // skip to the settled pile, for reduced motion and after a resize
 const settle=()=>{for(let i=0;i<700;i++)Engine.update(eng,1000/60);toys.forEach(o=>{o.q=o.vq=0;draw(o)})};
-let ready=false;const enter=()=>{if(ready&&near&&!eng)start()};
-const start=quiet=>{build();if(quiet||still)settle();else wake()};
+// until the floor is on screen the toys wait, already in place, just above the page
+let ready=false,fell=false;const enter=()=>{if(ready&&near&&!fell){fell=true;wake()}};
+const start=quiet=>{build();if(still||quiet&&fell)settle();else toys.forEach(draw)};
 if(!window.Matter)return;
-Promise.all(toys.map(o=>o.img.decode().catch(()=>{}))).then(()=>{toys.forEach(o=>{o.hull=hull(o.img);box.append(o.el)});if(still)start(true);else ready=true;enter()});
+Promise.all(toys.map(o=>o.img.decode().catch(()=>{}))).then(()=>{toys.forEach(o=>{o.hull=hull(o.img);});start();toys.forEach(o=>box.append(o.el));ready=true;enter()});
 box.addEventListener('pointerdown',e=>{const el=e.target.closest('.puff'),o=toys.find(o=>o.el===el);moved=0;if(!o||still)return;hush();const r=box.getBoundingClientRect(),b=o.body,x=e.clientX-r.left,y=e.clientY-r.top,c=Math.cos(-b.angle),s=Math.sin(-b.angle),dx=x-b.position.x,dy=y-b.position.y;grab={o,x,y,sx:e.clientX,sy:e.clientY,lx:dx*c-dy*s,ly:dx*s+dy*c};o.vq-=2;wake()});
 addEventListener('pointermove',e=>{if(!grab)return;const r=box.getBoundingClientRect();moved=Math.max(moved,Math.hypot(e.clientX-grab.sx,e.clientY-grab.sy));grab.x=e.clientX-r.left;grab.y=e.clientY-r.top},{passive:true});
 const drop=()=>{if(grab){const b=grab.o.body,v=b.velocity;Body.setVelocity(b,{x:Math.max(-20,Math.min(20,v.x)),y:Math.max(-Math.min(13,Math.sqrt(Math.max(0,b.position.y)*.6)),Math.min(20,v.y))});grab.o.vq+=2;grab=null}};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)wake()}).observe(home);
 // they fall once the floor is on screen
-let near=false;new IntersectionObserver(e=>{near=e[0].isIntersecting;enter()},{rootMargin:'0px 0px -30% 0px'}).observe($('.sheets'));
+let near=false;new IntersectionObserver(e=>{near=e[0].isIntersecting;enter()},{rootMargin:'0px 0px -45% 0px'}).observe(home);
 let timer;addEventListener('resize',()=>{if(!eng||home.clientWidth===W&&(innerWidth<=900||home.clientHeight===H))return;clearTimeout(timer);timer=setTimeout(()=>start(true),160)});
 })();
