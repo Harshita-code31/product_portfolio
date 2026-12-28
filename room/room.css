@@ -13,15 +13,15 @@ main .win .bar{padding:5px 20px;border-radius:var(--br) var(--br) 0 0;transform:
 main .win .body{transform-style:preserve-3d}
 /* text shares one plane so its left edge stays straight; only things you can press stand further out */
 main .body>*{transform:translateZ(26px)}
-main .body>.sheets,main .body>.go{transform:translateZ(31px)}
+main .body>.sheets,main .body>.foot{transform:translateZ(31px)}
 main .body{padding:18px 26px 24px}
 .tag{border-radius:99px;padding:3px 14px}
 /* buttons are gel too: they flatten under the finger and spring back */
 main .go{border:0;border-radius:99px;padding:9px 24px;background:#c2561fd9;box-shadow:inset 1px 2px 1px #ffd9b0b3,inset 4px 6px 10px -4px #ffe3c280,inset -4px -6px 12px -3px #ff9a4ab3,2px 5px 0 -1px #6b2c0ce6,3px 9px 14px #0007;
 transition:transform .9s linear(0,.32 8%,.93 17%,1.22 25%,1.19 31%,.94 44%,.96 52%,1.02 64%,1),background .2s}
 main .go:hover,main .go:focus-visible{background:#d4642a}
-main .body>.go:hover,main .body>.go:focus-visible{transform:translateZ(36px) scale(1.07,1.05)}
-main .body>.go:active{transform:translateZ(20px) scale(1.18,.72);transition-duration:.12s}
+main .foot .go:hover,main .foot .go:focus-visible{transform:scale(1.07,1.05)}
+main .foot .go:active{transform:scale(1.18,.72);transition-duration:.12s}
 .g{position:absolute;pointer-events:none}
 .g.rim{inset:0;transform:translateZ(var(--deep));border-radius:var(--br);border:1px solid #ffffff5c;
 box-shadow:inset 1px 2px 1px #ffffff80,inset 7px 10px 18px -8px #ffffff66,inset -8px -12px 26px -6px #ff9d4a73,inset -2px -3px 3px #ffc98a80,3px 7px 0 -2px #7a401bcc,4px 9px 5px -2px #1a0a0299}
@@ -61,37 +61,149 @@ section>.toy{z-index:2}
 @media(max-width:900px){section>.toy{left:var(--mx);top:var(--my);width:var(--mw)}section>.toy:not([style*="--mx"]){display:none}.win>.toy{width:calc(var(--w)*.78)}.pair{gap:120px}section:has(.pair){padding-top:130px;gap:120px}}
 @media(max-width:480px){main .body{padding:16px 18px 22px}.tag{padding:3px 10px;font-size:16px}}
 
-/* First page: room above the card for the envelope */
 main section:first-child .win{width:min(484px,100%)}
 @media(min-width:901px){main section:first-child{padding-top:112px}}
-@media(max-width:900px){main section:first-child{padding-top:104px}main section:first-child .win>.toy{right:auto;left:22px;bottom:calc(100% - 2px)}}
-/* First page parents and the projects inside them */
-.pods{display:contents}
-.pods .toy{left:var(--x);top:var(--y);margin-left:calc(var(--w)/-2);z-index:2}
-.pods .kid{z-index:3;visibility:hidden;pointer-events:none;transition:visibility 0s .45s}
-.pods .kid.out{visibility:visible;pointer-events:auto;transition-delay:0s}
-.pods .kid em{width:max-content;max-width:124px;white-space:normal;text-align:center;line-height:1.15;font-size:13px;border-radius:14px;padding:6px 11px}
-.pods .kid.out em{opacity:1;transform:translate(-50%,0);transition-delay:.35s}
-.pods .pod em{top:auto;bottom:calc(100% + 6px)}
-.pods .pod.out em{opacity:1;transform:translate(-50%,0)}
-#down{transition:opacity .25s}
-@media(min-width:901px) and (max-width:1200px){.pods .toy{--w2:calc(var(--w)*.72);width:var(--w2);margin-left:calc(var(--w2)/-2)}.pods .kid em{font-size:12px;padding:5px 9px}section>.toy{width:calc(var(--w)*.72)}}
-@media(max-width:900px){
-main section:first-child{gap:24px;padding-bottom:20px}
-.pods{pointer-events:none;display:block;position:relative;width:min(420px,100%);height:212px;z-index:2}
-.pods .toy{left:var(--mx)}
-.pods .pod{pointer-events:auto}
-.pods .pod{top:26px;width:68px;margin-left:-34px}
-.pods .kid{top:116px;width:56px;margin-left:-28px}
-.pods .kid em{font-size:12px;top:calc(100% + 4px);max-width:104px;padding:4px 9px}
-.pods .pod em{font-size:12px;padding:5px 9px;bottom:calc(100% + 3px)}
-.pods .pod:first-child em{left:0;transform:none}.pods .pod:nth-last-child(2) em{left:auto;right:0;transform:none}
-.pods+#down{margin-top:-130px}.burst #down{opacity:0;pointer-events:none}}
-@media(prefers-reduced-motion:reduce){.pods .kid,.pods em{transition:none}}
+@media(max-width:900px){main section:first-child{padding-top:104px}}
+@media(min-width:901px) and (max-width:1200px){section>.toy{width:calc(var(--w)*.72)}}
 /* Kadam leads the Product section */
 .win.strip.lead{margin-left:0;margin-right:min(120px,calc((100% - 860px)))}
-.lead .go{margin-top:18px}
 .stairs i:not(.on){background:none}
 @media(min-width:901px){section .win.strip+.pair{margin-top:64px}}
 @media(max-width:900px){.win.strip.lead{margin-right:0}}
 main .win.strip.solo{margin-left:0}
+
+/* Title pages carry the results for that kind of work */
+main section.title{min-height:118vh}
+.proof{position:fixed;left:50%;top:60%;width:min(1000px,calc(100% - 48px));margin-left:calc(min(1000px,100% - 48px)/-2);opacity:0;pointer-events:none;text-shadow:0 1px 2px #000c,0 2px 18px #000b}
+.proof::before{content:"";position:absolute;inset:-70px -120px;z-index:-1;background:radial-gradient(closest-side,#140a04c4,#140a0400)}
+.proof p{font-size:26px;font-weight:500;line-height:1.3;text-align:center;margin-bottom:34px;text-wrap:balance}
+.proof ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.proof b{display:block;font:400 clamp(30px,3.4vw,46px)/1.1 DM,ui-monospace,monospace;color:#ffc48f;margin-bottom:8px;white-space:nowrap}
+.proof span{display:block;font-size:17px;line-height:1.4;max-width:25ch}
+/* Contact: the title and the card share one page */
+main section.end{padding-top:30vh}
+@media(max-width:900px){
+main section.title{min-height:100vh;min-height:100svh}
+.proof{top:36%}
+.proof p{font-size:22px;text-align:left;margin-bottom:26px}
+.proof ul{grid-template-columns:1fr;gap:20px}
+.proof li{border-top:1px solid #ffffff3d;padding-top:16px}
+.proof b{font-size:34px;margin-bottom:4px}
+.proof span{font-size:16.5px;max-width:34ch}
+/* one thing at a time: darker cards, no light stripes behind text, smaller toys */
+main .win::before{background:#1a0f078f}
+main .g.sun{display:none}
+main .win .rate{display:none}
+main section:not(.title):not(:first-child):not(.end){min-height:0;padding-top:96px;padding-bottom:56px}
+main .pair,section:has(.pair){gap:88px}
+.win>.toy{width:calc(var(--w)*.62)}
+.strip .body{gap:0!important}.strip h2{white-space:normal;margin-bottom:10px}
+main section.end{min-height:100svh;padding-top:24svh;justify-content:flex-start}
+}
+@media(min-width:901px){.proof ul{text-align:center}.proof span{margin:0 auto}}
+@media(max-width:900px) and (max-height:740px){.proof p{font-size:19px;margin-bottom:16px}.proof ul{gap:12px}.proof li{padding-top:10px}.proof b{font-size:27px;margin-bottom:2px}.proof span{font-size:15px;line-height:1.35}}
+/* Phone first page */
+@media(max-width:900px){
+#tune span{display:none}
+}
+/* The drone game takes over the whole room */
+.hunting #tune{opacity:0;pointer-events:none}
+.hunt{position:fixed;inset:0;z-index:5;touch-action:none;cursor:none;-webkit-user-select:none;user-select:none;transition:opacity .4s;color:#fff}
+.hunt.bye{opacity:0;pointer-events:none}
+/* the drone or ship stands in for the cursor only while playing */
+.hunt.got,.path.done .cam{cursor:auto}
+.hunt p{position:absolute;left:0;right:0;top:calc(34px + env(safe-area-inset-top,0px));padding:0 24px;text-align:center;font-size:22px;font-weight:500;line-height:1.35;text-wrap:balance;pointer-events:none}
+.hunt img{position:absolute;left:0;top:0;width:110px;pointer-events:none;will-change:transform}
+.hunt div{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:14px}
+.hunt .read{display:none}.hunt.got .read{display:block}.hunt.got .off{background:#ffffff26}
+.hunt .go{margin:0;cursor:pointer;font-size:16px;background:#c2561fd9;border:0;border-radius:99px;padding:9px 24px}
+@media(max-width:900px){.hunt img{width:78px}.hunt p{font-size:19px}}
+.hunting #bg{visibility:hidden}
+
+/* Kadam demo */
+/* the topics to pick from, one squishy each */
+.path .goals{position:absolute;left:50%;top:50%;width:min(860px,100% - 32px);transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.path .goals p{grid-column:1/-1;margin:0 0 44px;text-align:center;font-size:28px;font-weight:500;line-height:1.25}
+.path .goals button{display:grid;grid-template-rows:170px auto;justify-items:center;align-items:end;gap:20px;padding:0 8px;border:0;background:none;color:#fff;font-family:inherit;font-size:19px;font-weight:500;line-height:1.3;text-wrap:balance;cursor:pointer;animation:pop .6s calc(var(--i)*.1s + .12s) cubic-bezier(.2,1.7,.4,1) backwards}
+.path .goals img{display:block;max-width:100%;object-fit:contain;object-position:50% 100%;height:165px;transform-origin:50% 100%;filter:drop-shadow(7px 12px 9px #0009);transition:transform .5s cubic-bezier(.2,2.4,.4,1);pointer-events:none}
+.path .goals button:hover img{transform:scale(1.05,.95)}
+.path .goals button:active img{transform:scale(1.16,.74);transition-duration:.08s}
+.path .goals span{align-self:start}
+@keyframes pop{from{opacity:0;transform:translate(calc((1 - var(--i))*70%),40px) scale(.4)}}
+.path .outro button,.path .get{font-family:inherit;font-size:18px;font-weight:500;line-height:1.2;color:#fff;border:0;border-radius:99px;padding:15px 24px 16px;background:#2a4bd0;box-shadow:inset 0 3px 5px #a9bcff99,inset 0 -7px 10px #0d1f7a99,0 9px 16px -5px #0a0401b3;cursor:pointer;text-decoration:none;text-shadow:none;transition:transform .45s cubic-bezier(.2,2.2,.4,1)}
+.path .get:hover,.path .more:hover{transform:scale(1.04,.97)}
+.path .get:active,.path .more:active{transform:scale(1.08,.84);transition-duration:.08s}
+.goals button:focus-visible,.path button:focus-visible,.path a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.building #tune{opacity:0;pointer-events:none}
+.path{position:fixed;inset:0;z-index:5;overflow:hidden;color:#fff;touch-action:none;transition:opacity .4s;-webkit-user-select:none;user-select:none}
+html:not(.gl) .path{background:#120904f0}
+.path.bye{opacity:0;pointer-events:none}
+.path .goal,.path .now{position:absolute;left:64px;right:64px;text-align:center;margin:0;text-wrap:balance}
+.path .goal{top:calc(30px + env(safe-area-inset-top,0px));font-size:26px;font-weight:500;line-height:1.25}
+.path .now{top:calc(68px + env(safe-area-inset-top,0px));font-size:18px;line-height:1.4;color:#ffc48f}
+.path ol{list-style:none;margin:0;padding:0}
+.path li{position:absolute;display:flex;align-items:center;gap:14px;padding:0 20px;font-size:20px;font-weight:500;line-height:1.15;border-radius:18px;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .5s cubic-bezier(.2,1.8,.4,1),background-color .25s,box-shadow .25s;box-shadow:inset 0 0 0 2px #ffffff40;transform-origin:50% 100%}
+.path li b{font:400 20px/1 DM,ui-monospace,monospace;color:#b9c8ff}
+.path li.plan{opacity:1;transform:none}
+.path li.set{background:#2a4bd0;box-shadow:inset 0 3px 5px #a9bcff8c,inset 0 -8px 12px #0d1f7a99,0 10px 18px -8px #000c;animation:settle .5s}
+.path li.dip{animation:dip .4s .22s}
+@keyframes settle{30%{transform:scale(1.03,.8)}65%{transform:scale(.99,1.07)}}
+@keyframes dip{35%{transform:scale(1.015,.87)}70%{transform:scale(.995,1.05)}}
+.path .bits i{position:absolute;left:0;top:0;border-radius:22%/34%;background:var(--c);box-shadow:inset 0 2px 3px #fff8,inset 0 -4px 5px #0005,0 4px 7px #0007;will-change:transform}
+.path .bits i::after{content:"";position:absolute;left:39%;top:27%;width:28%;height:46%;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.path .her{position:absolute;left:0;top:0;opacity:0;background:url(girl.webp) 0 0/400% 100%;transform-origin:50% 100%;filter:drop-shadow(4px 7px 6px #0009)}
+.path .her.wave{animation:wave .55s steps(1) infinite}
+@keyframes wave{50%{background-position-x:33.333%}}
+.path .outro{position:absolute;left:20px;right:20px;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .5s cubic-bezier(.2,1.6,.4,1)}
+.path.done .outro{visibility:visible;opacity:1;transform:none}
+.path .outro p{margin:0 0 16px;font-size:18px;line-height:1.4;text-wrap:balance}
+.path .outro div{display:flex;justify-content:center;gap:14px}
+.path .outro .more{background:#ffffff1f;box-shadow:inset 0 0 0 2px #ffffff4d}
+.path .shut{position:absolute;right:20px;top:calc(22px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1f;cursor:pointer}
+.path .shut::before,.path .shut::after{content:"";position:absolute;left:13px;top:21px;width:18px;height:2px;background:#fff;transform:rotate(45deg)}.path .shut::after{transform:rotate(-45deg)}
+@media(max-width:900px){.path .goals{gap:4px}.path .goals button{grid-template-rows:104px auto;gap:14px;padding:0 5px;font-size:15.5px}.path .goals img{height:98px}.path .goal{font-size:20px}.path .now{font-size:16.5px;top:calc(82px + env(safe-area-inset-top,0px))}.path li{font-size:16px;padding:0 14px;gap:10px;border-radius:15px}.path li b{font-size:16px}.path .outro p{font-size:16px}.path .outro button,.path .get{font-size:16px;padding:13px 18px 14px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.path *,.goals *{animation:none!important;transition:none!important}}
+@media(max-width:900px){.path .goals p{font-size:22px;margin-bottom:34px}}
+
+/* Lens games */
+.path .goals.two{width:min(560px,100% - 32px);grid-template-columns:1fr 1fr}
+.path .cam{position:absolute;left:50%;overflow:hidden;border-radius:30px;background:#3a2413;box-shadow:0 0 0 5px #fff6e6,0 18px 34px -8px #000c;cursor:none;touch-action:none}
+.path .cam canvas{display:block;width:100%;height:100%}
+.path .fan{position:absolute;left:50%;bottom:-4px;height:62%;aspect-ratio:.88;transform:translate(-50%,110%);background:url(girl.webp) 0 0/400% 100%;filter:drop-shadow(4px 7px 6px #0009);transition:transform .7s cubic-bezier(.2,1.7,.4,1)}
+.path .fan.on{transform:translate(-50%,0);animation:wave .5s steps(1) infinite}
+.path .outro .next{white-space:nowrap}
+@media(max-width:900px){.path:has(.cam) .now{left:10px;right:10px;top:calc(62px + env(safe-area-inset-top,0px))}.path .cam{border-radius:26px}}
+
+/* First page: the card, with three flagship squishies around it */
+main section{transition:opacity .35s}
+.building main section,.hunting main section{opacity:0;pointer-events:none}
+.building main *,.hunting main *{pointer-events:none!important}
+@media(min-width:901px){main section.home{padding-top:40px}}
+.home .sheets{align-items:end}
+.home .sheets .toy{position:relative;display:grid;justify-items:center;gap:8px;width:auto;cursor:pointer}
+.home .sheets .toy img{width:84px}
+.home .sheets .toy em{position:static;opacity:1;transform:none;background:none;padding:0;font-size:inherit;line-height:1.5;font-weight:400}
+.home .sheets>*{font-size:16px;white-space:nowrap}
+.home .sheets .toy:hover em{text-decoration:underline}
+.flags{position:absolute;inset:0;pointer-events:none;z-index:2}
+.flags .toy{left:var(--x);top:var(--y);margin-left:calc(var(--w)/-2);pointer-events:auto;cursor:pointer}
+.flags .toy em{font-size:16px;padding:9px 15px}
+@media(min-width:901px) and (max-width:1200px){.flags .toy{--s:calc(var(--w)*.7);width:var(--s);margin-left:calc(var(--s)/-2)}}
+@media(max-width:900px){
+main section.home{padding-top:76px;gap:24px;padding-bottom:16px}
+.home .sheets{gap:0;justify-content:space-between}.home .sheets>*{font-size:14px}.home .sheets .toy img{width:66px}
+.flags{position:relative;inset:auto;display:flex;justify-content:space-around;align-items:flex-end;width:min(440px,100%)}
+.flags .toy{position:relative;left:auto;top:auto;margin:0;width:calc(var(--w)*.44)}
+.flags .toy em{display:none}
+}
+@media(max-width:900px) and (max-height:700px){main section.home{padding-top:58px;gap:16px}.home .body{padding-top:10px!important;padding-bottom:14px!important}.home .sheets{margin-top:14px}.home .sheets button img{width:50px}.flags .toy{width:calc(var(--w)*.38)}}
+
+/* Skills beside Explore: quiet labels, so the button stays the only thing that looks pressable */
+.foot{display:flex;align-items:center;gap:12px 18px;margin-top:20px;width:100%}
+.pair .foot{margin-top:auto}
+.foot .go{flex:none;margin:0!important}
+.skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{padding:4px 10px;border-radius:8px;background:#ffffff17;color:#ffdcb8;font-size:14px;font-weight:500;line-height:1.35;white-space:nowrap}
+/* narrow cards have no room beside the button, so the skills sit just above it */
+.trio .foot{flex-direction:column-reverse;align-items:flex-start}
+@media(max-width:900px){.foot{flex-direction:column-reverse;align-items:flex-start;gap:16px}}

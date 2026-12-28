@@ -18,6 +18,10 @@ uniform vec2 res,size,cam;          // viewport and photo size, CSS px
 uniform float dpr,top,titleOn,titleZ,titleScale,grain;
 uniform vec4 poke;                  // finger x, y, how hard, ripple size
 uniform vec3 wob;                   // jiggle, stretch, clock
+uniform vec4 hunt;                  // thermal beam x, y, radius, and how dark the room is
+uniform sampler2D girl;             // the lost toy: two waving poses in colour, then the same two as heat
+uniform vec4 him;                   // where she is: x, y, height, clock
+uniform float seen;                 // 0 thermal view, 1 found, in full colour
 out vec4 o;
 const float FOCUS=.42;
 float D(vec2 q){return texture(depth,q).r;}
@@ -33,6 +37,9 @@ vec2 squish(vec2 p){
  p-=d/r*sin(r*.04-wob.z*13.)*exp(-r*.0045)*poke.w;
  return p;}
 vec3 soft(vec2 q){vec3 c=vec3(0);for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++)c+=textureLod(photo,q+vec2(x,y)*vec2(.0075,.006),3.).rgb;return c/9.;}
+vec4 toy(vec2 p,float heat){p.y+=abs(sin(him.w*5.))*.03;vec2 u=vec2(p.x/.88,p.y)+.5;if(u.x<.004||u.y<.004||u.x>.996||u.y>.996)return vec4(0);
+ return textureLod(girl,vec2((u.x+step(.5,fract(him.w*2.2))+heat*2.)*.25,u.y),0.);}
+vec3 thermal(float h){vec3 a=mix(vec3(.03,.01,.1),vec3(.4,.05,.45),smoothstep(0.,.35,h));a=mix(a,vec3(.98,.42,.1),smoothstep(.35,.68,h));return mix(a,vec3(1.,.96,.74),smoothstep(.68,1.,h));}
 void main(){
  vec2 px=vec2(gl_FragCoord.x,res.y*dpr-gl_FragCoord.y)/dpr;
  vec2 uv=(px+vec2((size.x-res.x)*.5,top))/size;
@@ -51,7 +58,7 @@ void main(){
   c*=1.-.72*sh*titleOn*smoothstep(.0,.08,gap)*smoothstep(.05,.18,z);
  }
  // the 4px dot screen sits on the room, never on the letters
- float dot4=1.-smoothstep(.8,1.05,length(mod(px,4.)-2.));
+ float dot4=1.-smoothstep(.8,1.05,length(mod(px,4.)-2.));dot4*=mix(.35,1.,smoothstep(500.,900.,res.x)); // calmer behind text on phones
  c=mix(c,vec3(.102,.059,.027),.2);c=mix(c,vec3(.102,.059,.027),dot4);
  if(titleOn>0.){
   float vis=smoothstep(-.015,.015,titleZ-z)*titleOn;
@@ -69,6 +76,13 @@ void main(){
   lit+=vec3(1.,.96,.88)*(.75*pow(sp,70.)+.12*pow(sp,12.));
   c=mix(c,s*vec3(.5,.34,.24)+vec3(.07,.03,.01),side*(1.-face)*vis);
   c=mix(c,lit,face*vis);}
+ }
+ if(hunt.w>0.){
+  vec2 p=(px-him.xy)/him.z;vec4 warm=toy(p,1.),real=toy(p,0.);
+  float h=.04+dot(texture(photo,q).rgb,vec3(.3,.59,.11))*.5;h+=.16*exp(-dot(p,p)*7.);
+  float b=1.-smoothstep(hunt.z*.86,hunt.z,length(px-hunt.xy)),rim=smoothstep(hunt.z*.9,hunt.z,length(px-hunt.xy))*b*2.;
+  vec3 hot=thermal(mix(h,warm.r*.92+.08,warm.a)),lit=mix(texture(photo,q).rgb*1.15+vec3(.07,.045,.025),real.rgb,real.a);
+  c=mix(c,mix(c*.045,mix(hot,lit,seen)+vec3(1.,.6,.3)*rim*.5,b),hunt.w);
  }
  o=vec4(c,1);
 }`;
@@ -102,7 +116,8 @@ root.addEventListener('pointerleave',()=>{mx=my=0});
 addEventListener('resize',()=>dirty=true);
 cv.addEventListener('webglcontextlost',()=>{ready=false;root.classList.remove('gl')});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=v=>(v=clamp(v,0,1),v*v*(3-2*v));
-function draw(t){if(!ready)return;requestAnimationFrame(draw);
+const beam=window.roomHunt={x:0,y:0,r:0,a:0,px:0,py:0,s:1,seen:0,ok:false};let was=0;
+function draw(t){if(!ready)return;requestAnimationFrame(draw);if(beam.a||was)dirty=true;was=beam.a;
 if(todo.length){const [c,i]=todo.shift();if(words[i])gl.deleteTexture(words[i]);words[i]=puff(c);dirty=true} // one per frame, so loading never stalls
 const dt=Math.min(.034,(t-lt)/1000||.016),sv=clamp((scrollY-ls)/dt,-3000,3000);lt=t;ls=scrollY;
 push.to=down?120:mx||my?26:0;jig.to=sv*.011;str.to=clamp(Math.abs(sv)*.00005,0,.13);[push,jig,str].forEach(s=>step(s,dt));rip*=Math.exp(-dt*3.2);clock+=dt;if(rip<.01)rip=0;
@@ -116,7 +131,7 @@ gl.uniform2f(U.res,w,h);gl.uniform2f(U.size,W,H);gl.uniform1f(U.dpr,r);gl.unifor
 gl.uniform2f(U.cam,x*.026,y*.012+(p-.5)*.05);
 let on=0;titles.forEach((el,i)=>{const b=el.parentElement.getBoundingClientRect(),d=(b.top+b.height/2-innerHeight/2)/innerHeight,o=clamp((.85-Math.abs(d))*2,0,1);
 if(o>0&&words[i]){on=o;hot=true;gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,words[i]);gl.uniform1f(U.titleZ,.2+.74*ease((.62-d)/.5));gl.uniform1f(U.titleScale,1-d*.14);gl.uniform1f(U.grain,words[i]._e)}});
-gl.uniform1f(U.titleOn,on);gl.uniform4f(U.poke,fx,fy,push.a*Math.min(1,w/1100),rip*16*Math.min(1,w/900));gl.uniform3f(U.wob,jig.a,str.a,clock);gl.drawArrays(gl.TRIANGLES,0,3);
+gl.uniform1f(U.titleOn,on*(1-beam.a));gl.uniform4f(U.hunt,beam.x,beam.y,beam.r,beam.a);gl.uniform4f(U.him,beam.px,beam.py,beam.s,(t/1000)%628);gl.uniform1f(U.seen,beam.seen);gl.uniform4f(U.poke,fx,fy,push.a*Math.min(1,w/1100),rip*16*Math.min(1,w/900));gl.uniform3f(U.wob,jig.a,str.a,clock);gl.drawArrays(gl.TRIANGLES,0,3);
 // time the GPU once, on the first title seen (the costliest view); frame rate is no guide, browsers cap it to save power
 if(on&&!tested){tested=true;const b=new Uint8Array(4),go=n=>{const t=performance.now();for(let i=0;i<n;i++){gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b)}return(performance.now()-t)/n};
 go(1);const ms=go(3);cv.dataset.ms=ms.toFixed(1);if(ms>7){quality=ms>14?.5:.75;dirty=true}}
@@ -126,8 +141,9 @@ const loaded=i=>new Promise((ok,no)=>{if(i.complete&&i.naturalWidth)ok();else{i.
 Promise.all([loaded(img),loaded(dep)]).then(()=>{
 const link=f=>{const g=gl.createProgram();gl.attachShader(g,sh(gl.VERTEX_SHADER,VS));gl.attachShader(g,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(g));return g};
 pr=link(FS);pp=link(PUFF);['src','res','sig'].forEach(n=>PU[n]=gl.getUniformLocation(pp,n));PU.out=gl.getUniformLocation(pp,'size');gl.useProgram(pr);
-['photo','depth','word','res','size','cam','dpr','top','titleOn','titleZ','titleScale','grain','poke','wob'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
-tex(0,img);tex(1,dep,true);gl.uniform1i(U.photo,0);gl.uniform1i(U.depth,1);gl.uniform1i(U.word,2);
+['photo','depth','word','res','size','cam','dpr','top','titleOn','titleZ','titleScale','grain','poke','wob','hunt','him','girl','seen'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+tex(0,img);tex(1,dep,true);gl.uniform1i(U.photo,0);gl.uniform1i(U.depth,1);gl.uniform1i(U.word,2);gl.uniform1i(U.girl,6);
+const her=new Image();her.src='room/girl.webp';loaded(her).then(()=>{tex(6,her);beam.ok=true},()=>{});
 gl.bindVertexArray(gl.createVertexArray());img.after(cv);ready=true;dispatchEvent(new Event('roomready'));requestAnimationFrame(draw)
 }).catch(e=>console.warn('Room depth is off:',e.message));
 })();
